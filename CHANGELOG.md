@@ -1,0 +1,20 @@
+# Changelog
+
+All notable Silver changes should be recorded here.
+
+## 0.1.0
+
+- Added the native `silver-lang` npm package for Node.js 18 and newer.
+- Added TypeScript declarations, ESM exports, and the `silver` CLI.
+- Added native language execution, deterministic traces, compiler, bytecode,
+  stack VM, runtime memory utilities, graph models, package management, agent
+  workflows, application planning, module loading, and IDE models.
+- Added native ML layers, classifiers, tensor inspection, autodiff, and ML source
+  compilation.
+- Added computed neural-network inspection, Silver/Python teaching translation,
+  deterministic TinyGPT generation, virtual large-model profiles, and typed
+  blueprints for Transformer and deep-learning model families.
+- Documented the executable reference path separately from architecture
+  blueprints and added a clearer contributor and local tarball workflow.
+- Added local tarball testing instructions so consumers can validate a release
+  before registry publication.

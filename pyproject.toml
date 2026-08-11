@@ -1,0 +1,56 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "silver-lang"
+version = "0.1.0"
+description = "From-scratch AI systems language with deterministic agents, ML graphs, and runtime traces."
+readme = "README.md"
+requires-python = ">=3.9"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "Silver Contributors" }]
+keywords = ["language", "compiler", "agents", "machine-learning", "deterministic-runtime"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Developers",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.9",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Topic :: Software Development :: Compilers",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Typing :: Typed"
+]
+
+[project.scripts]
+silver = "silverlang.tools.cli:main"
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "build>=1.0"]
+
+[tool.setuptools.packages.find]
+include = ["silverlang*"]
+
+[project.urls]
+Homepage = "https://github.com/adfgdartec/silver.sv"
+Repository = "https://github.com/adfgdartec/silver.sv"
+Issues = "https://github.com/adfgdartec/silver.sv/issues"
+Documentation = "https://github.com/adfgdartec/silver.sv#readme"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "--tb=short"
+
+[tool.coverage.run]
+source = ["silverlang"]
+branch = true
+
+[tool.coverage.report]
+show_missing = true

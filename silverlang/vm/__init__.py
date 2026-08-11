@@ -1,0 +1,1 @@
+"""Silver virtual machine."""
