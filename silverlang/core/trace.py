@@ -51,3 +51,12 @@ class TraceLog:
             separators=(",", ":"),
         ).encode("utf-8")
         return hashlib.sha256(encoded).hexdigest()
+
+    def by_kind(self, kind: str) -> tuple[TraceEvent, ...]:
+        return tuple(event for event in self.events if event.kind == kind)
+
+    def counts(self) -> dict[str, int]:
+        result: dict[str, int] = {}
+        for event in self.events:
+            result[event.kind] = result.get(event.kind, 0) + 1
+        return result

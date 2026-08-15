@@ -69,3 +69,9 @@ def test_cli_accepts_stdin(monkeypatch, capsys):
     monkeypatch.setattr("sys.stdin", __import__("io").StringIO(SOURCE))
     assert main(["run", "-"]) == 0
     assert capsys.readouterr().out.strip() == "14"
+
+
+def test_trace_can_be_queried():
+    artifacts = __import__("silverlang").build_pipeline(SOURCE)
+    assert artifacts.result.trace.counts()["vm"] > 0
+    assert artifacts.result.trace.by_kind("vm")
