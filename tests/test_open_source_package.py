@@ -1,10 +1,11 @@
 import tarfile
 import tomllib
+import subprocess
+import sys
 import zipfile
 
 import pytest
 
-import silver_build_backend
 import silverlang.__main__
 
 
@@ -15,7 +16,7 @@ def test_pyproject_declares_open_source_language_module():
     assert project["name"] == "silver-lang"
     assert project["license"] == "Apache-2.0"
     assert project["scripts"]["silver"] == "silverlang.tools.cli:main"
-    assert project["urls"]["Repository"].endswith("silver.sv")
+    assert project["urls"]["Repository"].endswith("silver-lang")
     assert "Typing :: Typed" in project["classifiers"]
 
 
@@ -27,36 +28,44 @@ def test_module_runner_exposes_cli_main():
 
 
 def test_dependency_free_wheel_contains_public_package_surface(tmp_path):
-    wheel_name = silver_build_backend.build_wheel(tmp_path)
-    wheel_path = tmp_path / wheel_name
+    subprocess.run(
+        [sys.executable, "-m", "build", "--no-isolation", "--wheel", "--outdir", str(tmp_path)],
+        check=True,
+    )
+    wheel_path = next(tmp_path.glob("*.whl"))
 
     with zipfile.ZipFile(wheel_path) as archive:
         names = set(archive.namelist())
-        metadata = archive.read("silver_lang-0.1.0.dist-info/METADATA").decode("utf-8")
-        entry_points = archive.read(
-            "silver_lang-0.1.0.dist-info/entry_points.txt"
-        ).decode("utf-8")
+        metadata_name = next(name for name in names if name.endswith(".dist-info/METADATA"))
+        entry_points_name = next(
+            name for name in names if name.endswith(".dist-info/entry_points.txt")
+        )
+        metadata = archive.read(metadata_name).decode("utf-8")
+        entry_points = archive.read(entry_points_name).decode("utf-8")
 
     assert "silverlang/__init__.py" in names
     assert "silverlang/__main__.py" in names
     assert "silverlang/py.typed" in names
-    assert "silver_lang-0.1.0.dist-info/licenses/LICENSE" in names
+    assert any(name.endswith(".dist-info/licenses/LICENSE") for name in names)
     assert "Name: silver-lang" in metadata
     assert "License-File: LICENSE" in metadata
     assert (
-        "Project-URL: Repository, https://github.com/adfgdartec/silver.sv" in metadata
+        "Project-URL: Repository, https://github.com/adfgdartec/silver-lang" in metadata
     )
-    assert "silver=silverlang.tools.cli:main" in entry_points
+    assert "silver = silverlang.tools.cli:main" in entry_points
 
 
 def test_source_distribution_is_source_only_and_documented(tmp_path):
-    sdist_name = silver_build_backend.build_sdist(tmp_path)
-    sdist_path = tmp_path / sdist_name
+    subprocess.run(
+        [sys.executable, "-m", "build", "--no-isolation", "--sdist", "--outdir", str(tmp_path)],
+        check=True,
+    )
+    sdist_path = next(tmp_path.glob("*.tar.gz"))
 
     with tarfile.open(sdist_path, "r:gz") as archive:
         names = set(archive.getnames())
 
-    root = "silver-lang-0.1.0"
+    root = "silver_lang-0.2.0"
     assert f"{root}/README.md" in names
     assert f"{root}/LICENSE" in names
     assert f"{root}/CONTRIBUTING.md" in names

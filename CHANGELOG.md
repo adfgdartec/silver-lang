@@ -2,6 +2,12 @@
 
 All notable Silver changes should be recorded here.
 
+## 0.2.0 - 2026-08-15
+
+- Promoted the package release path to a reproducible, OIDC-based PyPI workflow.
+- Added a coordinated version across the Silver package family so compatible
+  releases can be installed together.
+
 ## 0.1.0
 
 - Added the native `silver-lang` npm package for Node.js 18 and newer.
