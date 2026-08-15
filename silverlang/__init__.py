@@ -27,6 +27,7 @@ from silverlang.workbench import (
     human_summary,
     teach_network,
 )
+from silverlang.modeling import ModelPlan, plan_model
 
 __all__ = [
     "Lexer",
@@ -52,6 +53,8 @@ __all__ = [
     "human_summary",
     "teach_network",
     "trace_svg",
+    "ModelPlan",
+    "plan_model",
 ]
 
 __version__ = "0.2.0"

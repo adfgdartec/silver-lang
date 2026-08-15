@@ -7,6 +7,7 @@ All notable Silver changes should be recorded here.
 - Added stdin support to the `silver` CLI (`silver run -`) for shell pipelines.
 - Added single-quoted string literals to the language lexer.
 - Added queryable trace counts and event-kind filtering for runtime inspection.
+- Added Silver model plans that translate native model definitions into runtime-neutral transformer specs.
 - Promoted the package release path to a reproducible, OIDC-based PyPI workflow.
 
 ## 0.1.0
