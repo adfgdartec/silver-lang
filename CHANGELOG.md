@@ -2,6 +2,10 @@
 
 All notable Silver changes should be recorded here.
 
+## 0.3.0 - 2026-08-15
+
+- Added the supervised-learning cookbook and coordinated release instructions.
+
 ## 0.2.0 - 2026-08-15
 
 - Added stdin support to the `silver` CLI (`silver run -`) for shell pipelines.

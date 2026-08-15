@@ -152,6 +152,10 @@ workflows. It never creates remotes or pushes credentials. Follow
 
 ## Public API
 
+See [the supervised-learning cookbook](docs/supervised-learning.md) for a
+complete dataset-to-model-to-GPU-to-diagnostics example covering the package
+family.
+
 The root `silverlang` package exports the lexer, parser, compiler pipeline,
 stack VM, runtime traces, visualization helpers, agent/workbench helpers, and
 the inspectable tensor and neural-network teaching modules. Lower-level
