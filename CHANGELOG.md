@@ -4,9 +4,9 @@ All notable Silver changes should be recorded here.
 
 ## 0.2.0 - 2026-08-15
 
+- Added stdin support to the `silver` CLI (`silver run -`) for shell pipelines.
+- Added single-quoted string literals to the language lexer.
 - Promoted the package release path to a reproducible, OIDC-based PyPI workflow.
-- Added a coordinated version across the Silver package family so compatible
-  releases can be installed together.
 
 ## 0.1.0
 

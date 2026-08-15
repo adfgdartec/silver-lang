@@ -104,7 +104,7 @@ class Lexer:
                 else:
                     self.tokens.append(Token("INT", text[start:index], line, column))
                 continue
-            if char == '"':
+            if char in ('"', "'"):
                 value, index = self._string(text, index, line, column)
                 self.tokens.append(Token("STRING", value, line, column))
                 continue
@@ -128,17 +128,18 @@ class Lexer:
             )
 
     def _string(self, text: str, index: int, line: int, column: int) -> tuple[str, int]:
+        quote = text[index]
         index += 1
         value = []
         while index < len(text):
             char = text[index]
-            if char == '"':
+            if char == quote:
                 return "".join(value), index + 1
             if char == "\\":
                 index += 1
                 if index >= len(text):
                     break
-                escapes = {"n": "\n", "t": "\t", '"': '"', "\\": "\\"}
+                escapes = {"n": "\n", "t": "\t", '"': '"', "'": "'", "\\": "\\"}
                 value.append(escapes.get(text[index], text[index]))
             else:
                 value.append(char)

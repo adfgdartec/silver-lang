@@ -63,3 +63,9 @@ def test_cli_visualize_writes_svg(tmp_path):
 
     assert main(["visualize", str(source), "-o", str(target)]) == 0
     assert target.read_text(encoding="utf-8").startswith("<svg")
+
+
+def test_cli_accepts_stdin(monkeypatch, capsys):
+    monkeypatch.setattr("sys.stdin", __import__("io").StringIO(SOURCE))
+    assert main(["run", "-"]) == 0
+    assert capsys.readouterr().out.strip() == "14"

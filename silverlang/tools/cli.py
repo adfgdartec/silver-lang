@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from silverlang.bytecode.model import assemble, encode_bytecode
@@ -42,7 +43,7 @@ def main(argv: list[str] | None = None) -> int:
                 default="pipeline",
             )
     args = parser.parse_args(argv)
-    source = Path(args.file).read_text(encoding="utf-8")
+    source = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
     if args.command == "lex":
         print(json.dumps([token.to_dict() for token in _tokens(source)], indent=2))
     elif args.command == "parse":
