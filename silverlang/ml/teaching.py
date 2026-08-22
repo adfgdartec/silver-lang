@@ -62,7 +62,7 @@ model DiagnosticClassifier:
         show strongest outgoing weights
 """.strip()
 
-    python = f"""
+    python = """
 import math
 
 def relu(x):

@@ -2,6 +2,12 @@
 
 All notable Silver changes should be recorded here.
 
+## 0.4.0 - 2026-08-22
+
+- Cleaned compiler and generated teaching-code paths for strict lint validation.
+- Expanded CI across every supported Python release.
+- Added tag/version verification and artifact inspection before trusted publishing.
+
 ## 0.3.0 - 2026-08-15
 
 - Added the supervised-learning cookbook and coordinated release instructions.

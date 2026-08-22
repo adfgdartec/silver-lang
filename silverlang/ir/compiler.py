@@ -3,8 +3,6 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Sequence
-
 from silverlang.frontend.ast import (
     AgentDef,
     Assign,

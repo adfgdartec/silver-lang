@@ -137,8 +137,8 @@ commands inside each package directory:
 
 ```bash
 git add -A
-git commit -m "Release 0.3.0"
-git tag -a v0.3.0 -m "silver-<package> 0.3.0"
+git commit -m "Release 0.4.0"
+git tag -a v0.4.0 -m "silver-<package> 0.4.0"
 git push origin main --follow-tags
 ```
 
