@@ -6,6 +6,7 @@ include CODE_OF_CONDUCT.md
 include CHANGELOG.md
 recursive-include silverlang *.py py.typed
 recursive-include docs *.md
+recursive-include docs *.png
 recursive-include tests *.py
 global-exclude __pycache__
 global-exclude *.py[cod]

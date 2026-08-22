@@ -28,6 +28,17 @@ from silverlang.workbench import (
     teach_network,
 )
 from silverlang.modeling import ModelPlan, plan_model
+from silverlang.ecosystem import (
+    DoctorReport,
+    ExperimentConfig,
+    ExperimentOutcome,
+    PackageStatus,
+    ecosystem_doctor,
+    history_health,
+    initialize_project,
+    run_experiment,
+    stored_runs,
+)
 
 __all__ = [
     "Lexer",
@@ -55,6 +66,15 @@ __all__ = [
     "trace_svg",
     "ModelPlan",
     "plan_model",
+    "DoctorReport",
+    "ExperimentConfig",
+    "ExperimentOutcome",
+    "PackageStatus",
+    "ecosystem_doctor",
+    "history_health",
+    "initialize_project",
+    "run_experiment",
+    "stored_runs",
 ]
 
-__version__ = "0.4.0"
+__version__ = "1.0.0"

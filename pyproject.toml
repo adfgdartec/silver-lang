@@ -4,19 +4,18 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "silver-lang"
-version = "0.4.0"
+version = "1.0.0"
 description = "From-scratch AI systems language with deterministic agents, ML graphs, and runtime traces."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
 authors = [{ name = "Silver Contributors" }]
 keywords = ["language", "compiler", "agents", "machine-learning", "deterministic-runtime"]
 classifiers = [
-  "Development Status :: 3 - Alpha",
+  "Development Status :: 5 - Production/Stable",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.9",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
   "Programming Language :: Python :: 3.12",
@@ -30,7 +29,14 @@ classifiers = [
 silver = "silverlang.tools.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "build>=1.0"]
+dev = ["pytest>=8", "build>=1.0", "twine>=4.0", "ruff>=0.8.0"]
+ecosystem = [
+  "silver-data>=1.0.0,<2",
+  "silver-diagnostics>=1.0.0,<2",
+  "silver-run>=1.0.0,<2",
+  "silver-torch[pytorch]>=1.0.0,<2",
+  "silver-adapters>=1.0.0,<2",
+]
 
 [tool.setuptools.packages.find]
 include = ["silverlang*"]

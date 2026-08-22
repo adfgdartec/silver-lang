@@ -1,7 +1,53 @@
 # Silver
 
-Silver is a small, inspectable language and machine-learning toolkit for
-Python.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/adfgdartec/silver-lang/main/docs/assets/silver-hero.png" alt="Silver — inspectable machine learning" width="100%">
+</p>
+
+<p align="center">
+  <a href="https://pypi.org/project/silver-lang/"><img src="https://img.shields.io/pypi/v/silver-lang?color=7c3aed" alt="PyPI"></a>
+  <a href="https://github.com/adfgdartec/silver-lang/actions/workflows/ci.yml"><img src="https://github.com/adfgdartec/silver-lang/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/adfgdartec/silver-lang/actions/workflows/ecosystem.yml"><img src="https://github.com/adfgdartec/silver-lang/actions/workflows/ecosystem.yml/badge.svg" alt="Ecosystem"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-Apache--2.0-c0c0c0" alt="Apache-2.0"></a>
+</p>
+
+**One local-first, inspectable path from raw data to a trained model—and a
+language/runtime for understanding every layer underneath it.**
+
+Silver 1.0 gives you dataset contracts, stratified splits, leakage-safe
+preprocessing, real PyTorch training, durable experiment journals, best
+checkpoints, drift detection, health scoring, framework adapters, and compiler
+traces without requiring a hosted control plane.
+
+## The 60-second path
+
+```bash
+python -m pip install 'silver-lang[ecosystem]'
+silver init my-first-silver-project
+cd my-first-silver-project
+silver experiment silver-project.json
+```
+
+That command produces a model checkpoint, dataset contract, replayable JSONL
+run journal, drift report, training-health assessment, and consolidated JSON
+report under `.silver/`.
+
+```bash
+silver doctor
+silver runs .silver/runs
+silver health metrics.json
+```
+
+## Why people keep Silver in the loop
+
+| Need | Silver 1.0 |
+|---|---|
+| Know whether serving data still matches training | Portable contracts and explainable drift signals |
+| Train without hiding the loop | Deterministic PyTorch trainer with callbacks and best-state restoration |
+| Track experiments without deploying a server | Atomic checkpoints and append-only local run journals |
+| Understand why training is unhealthy | Scored diagnostics with ranked remediation actions |
+| Connect existing tools safely | Discoverable adapters and shell-free JSONL subprocess bridges |
+| See what code actually becomes | Lexer → AST → IR → optimizer → bytecode → VM traces |
 
 The Silver ecosystem also includes lightweight Python packages for datasets,
 training lifecycles, diagnostics, and bridges to PyTorch, TensorFlow, Keras,
@@ -33,7 +79,7 @@ autodiff, dense classifiers, ML source compilation, and TinyGPT.
 python -m pip install silver-lang
 ```
 
-Requirements: Python 3.9 or newer.
+Requirements: Python 3.10 or newer.
 
 ## First Program
 

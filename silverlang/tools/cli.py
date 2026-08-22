@@ -14,10 +14,19 @@ from silverlang.frontend.ast import Program
 from silverlang.ir.compiler import IRProgram, lower_program
 from silverlang.optimizer.passes import OptimizationReport, optimize_program
 from silverlang.pipeline import build_pipeline
+from silverlang import __version__
+from silverlang.ecosystem import (
+    ecosystem_doctor,
+    history_health,
+    initialize_project,
+    run_experiment,
+    stored_runs,
+)
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(prog="silver")
+    parser.add_argument("--version", action="version", version="%(prog)s " + __version__)
     sub = parser.add_subparsers(dest="command", required=True)
     commands = (
         "lex",
@@ -42,7 +51,45 @@ def main(argv: list[str] | None = None) -> int:
                 choices=("pipeline", "trace"),
                 default="pipeline",
             )
+    doctor_command = sub.add_parser("doctor", help="inspect the installed Silver ecosystem")
+    doctor_command.add_argument("--compact", action="store_true")
+    init_command = sub.add_parser("init", help="create a runnable Silver ML project")
+    init_command.add_argument("directory")
+    init_command.add_argument("--name", default="silver-demo")
+    init_command.add_argument("--force", action="store_true")
+    experiment_command = sub.add_parser(
+        "experiment", help="run data-to-model training from a Silver project config"
+    )
+    experiment_command.add_argument("config")
+    experiment_command.add_argument("-o", "--output")
+    health_command = sub.add_parser("health", help="analyze a JSON metric history")
+    health_command.add_argument("history")
+    runs_command = sub.add_parser("runs", help="list durable local Silver runs")
+    runs_command.add_argument("directory")
     args = parser.parse_args(argv)
+    if args.command == "doctor":
+        indent = None if args.compact else 2
+        print(json.dumps(ecosystem_doctor().to_dict(), indent=indent, sort_keys=True))
+        return 0
+    if args.command == "init":
+        created = initialize_project(
+            args.directory, name=args.name, force=args.force
+        )
+        print(json.dumps({key: str(path) for key, path in created.items()}, indent=2))
+        return 0
+    if args.command == "experiment":
+        print(json.dumps(
+            run_experiment(args.config, output=args.output).to_dict(),
+            indent=2,
+            sort_keys=True,
+        ))
+        return 0
+    if args.command == "health":
+        print(json.dumps(history_health(args.history), indent=2, sort_keys=True))
+        return 0
+    if args.command == "runs":
+        print(json.dumps(stored_runs(args.directory), indent=2, sort_keys=True))
+        return 0
     source = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
     if args.command == "lex":
         print(json.dumps([token.to_dict() for token in _tokens(source)], indent=2))

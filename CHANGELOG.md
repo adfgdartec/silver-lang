@@ -2,6 +2,19 @@
 
 All notable Silver changes should be recorded here.
 
+## 1.0.0 - 2026-08-22
+
+- Added the flagship `silver init` → `silver experiment` workflow: a real,
+  local-first path from dataset contracts and stratified splits through PyTorch
+  training, durable run tracking, drift analysis, health scoring, checkpoints,
+  and machine-readable reports.
+- Added `silver doctor`, `silver health`, and `silver runs` for environment,
+  training, and experiment inspection.
+- Added strict JSON experiment contracts, runnable project generation, typed
+  ecosystem APIs, and a clean-install end-to-end integration workflow.
+- Added the `ecosystem` extra for installing the complete Silver package family.
+- Declared the compiler, runtime, workbench, and ecosystem APIs stable for 1.0.
+
 ## 0.4.0 - 2026-08-22
 
 - Cleaned compiler and generated teaching-code paths for strict lint validation.
