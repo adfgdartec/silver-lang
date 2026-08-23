@@ -27,3 +27,7 @@ These views are evidence-backed: unobserved activation or gradient values render
 as unavailable, and feature transforms match the fitted Silver pipeline. Use
 `silver decisions .silver/experiment-report.json` to print the same
 machine-readable plan without opening the HTML report.
+
+Use `silver validate .silver/experiment-report.json --strict` in CI or a model
+registry gate. It checks both report schemas, every referenced SVG, and path
+safety; strict mode rejects critical decision plans.

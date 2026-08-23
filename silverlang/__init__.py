@@ -38,6 +38,7 @@ from silverlang.ecosystem import (
     initialize_project,
     run_experiment,
     stored_runs,
+    validate_experiment_report,
 )
 from silverlang.reporting import experiment_dashboard_html, render_experiment_dashboard
 
@@ -76,6 +77,7 @@ __all__ = [
     "initialize_project",
     "run_experiment",
     "stored_runs",
+    "validate_experiment_report",
     "experiment_dashboard_html",
     "render_experiment_dashboard",
 ]

@@ -9,6 +9,7 @@ from silverlang import (
     initialize_project,
     run_experiment,
     stored_runs,
+    validate_experiment_report,
 )
 from silverlang.tools.cli import main
 
@@ -105,3 +106,14 @@ def test_full_ecosystem_experiment_produces_durable_healthy_artifacts(tmp_path):
     assert run_summary["id"] == outcome.run_id
     assert run_summary["event_count"] >= 3
     assert run_summary["last_event"] == "run_completed"
+
+
+def test_validate_report_checks_visuals_and_cli(tmp_path, capsys):
+    for module in ("silver_data", "silver_diagnostics", "silver_run", "silver_torch", "silver_adapters"):
+        pytest.importorskip(module)
+    created = initialize_project(tmp_path / "validated", name="validated")
+    outcome = run_experiment(created["config"])
+    result = validate_experiment_report(outcome.report_path)
+    assert result["valid"] is True
+    assert main(["validate", outcome.report_path]) == 0
+    assert json.loads(capsys.readouterr().out)["valid"] is True

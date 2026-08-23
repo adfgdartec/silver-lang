@@ -415,6 +415,44 @@ def history_health(path: str | Path) -> dict[str, object]:
     return diagnose_training_health(history).to_dict()
 
 
+def validate_experiment_report(path: str | Path, *, strict: bool = False) -> dict[str, object]:
+    """Validate a generated report and all referenced visual artifacts."""
+    report_path = Path(path).resolve()
+    issues: list[str] = []
+    try:
+        report = json.loads(report_path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as error:
+        return {"schema": "silver.experiment/validation-1", "valid": False,
+                "report": str(report_path), "issues": [str(error)], "visuals": {}}
+    if not isinstance(report, dict):
+        issues.append("report root must be an object")
+        report = {}
+    if report.get("schema") != "silver.experiment/report-1":
+        issues.append("unsupported or missing report schema")
+    plan = report.get("decision_plan")
+    if not isinstance(plan, dict) or plan.get("schema") != "silver.diagnostics/decision-plan-1":
+        issues.append("decision_plan is missing or has an unsupported schema")
+    visuals = report.get("visuals")
+    checked: dict[str, bool] = {}
+    if not isinstance(visuals, dict) or not visuals:
+        issues.append("report has no visual artifacts")
+    else:
+        for name, relative in visuals.items():
+            candidate = (report_path.parent / str(relative)).resolve()
+            safe = candidate.is_relative_to(report_path.parent)
+            exists = safe and candidate.is_file() and candidate.stat().st_size > 32
+            checked[str(name)] = bool(exists)
+            if not safe:
+                issues.append("visual %s escapes the report directory" % name)
+            elif not exists:
+                issues.append("visual %s is missing or empty" % name)
+    if strict and isinstance(plan, dict) and plan.get("status") == "critical":
+        issues.append("decision plan is critical")
+    return {"schema": "silver.experiment/validation-1", "valid": not issues,
+            "report": str(report_path), "issues": issues, "visuals": checked,
+            "decision_count": len(plan.get("decisions", ())) if isinstance(plan, dict) else 0}
+
+
 def stored_runs(directory: str | Path) -> tuple[dict[str, object], ...]:
     try:
         from silver_run import LocalRunStore
