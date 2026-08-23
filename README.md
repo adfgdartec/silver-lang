@@ -19,11 +19,16 @@ preprocessing, real PyTorch training, durable experiment journals, best
 checkpoints, drift detection, health scoring, framework adapters, and a complete
 visual explanation of the network without requiring a hosted control plane.
 
+The report also turns evidence into decisions: ranked fixes for data quality,
+architecture, optimization, and generalization, each with an expected effect
+and a verification test. Use `silver decisions .silver/experiment-report.json`
+when you want the guidance as JSON instead of HTML.
+
 ## Every layer, explained
 
 <p align="center"><img src="https://raw.githubusercontent.com/adfgdartec/silver-lang/main/docs/assets/neural-network-inspection.png" alt="Neural-network inputs, hidden layers, activations, gradients, prediction, and training health" width="100%"></p>
 
-Every experiment now generates a standalone HTML dashboard plus five SVGs from
+Every experiment now generates a standalone HTML dashboard plus six SVGs from
 the actual run: feature flow, observed network layers and activations, layer
 health, training health, and the durable run timeline. No hosted service and no
 invented telemetry. Read the [visual report contract](docs/neural-visual-inspection.md).
@@ -38,7 +43,7 @@ silver experiment silver-project.json
 ```
 
 That command produces a model checkpoint, dataset contract, replayable JSONL
-run journal, drift report, training-health assessment, consolidated JSON, five
+run journal, drift report, training-health assessment, consolidated JSON, six
 evidence-backed SVGs, and `.silver/visual-report.html`.
 
 ```bash

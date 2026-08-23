@@ -70,6 +70,8 @@ def main(argv: list[str] | None = None) -> int:
     report_command = sub.add_parser("report", help="render a standalone visual experiment report")
     report_command.add_argument("experiment_report")
     report_command.add_argument("-o", "--output")
+    decisions_command = sub.add_parser("decisions", help="show ranked debugging decisions from an experiment report")
+    decisions_command.add_argument("experiment_report")
     args = parser.parse_args(argv)
     if args.command == "doctor":
         indent = None if args.compact else 2
@@ -97,6 +99,10 @@ def main(argv: list[str] | None = None) -> int:
     if args.command == "report":
         path = render_experiment_dashboard(args.experiment_report, output=args.output)
         print(json.dumps({"report": str(path)}, indent=2))
+        return 0
+    if args.command == "decisions":
+        report = json.loads(Path(args.experiment_report).read_text(encoding="utf-8"))
+        print(json.dumps(report.get("decision_plan", {}), indent=2, sort_keys=True))
         return 0
     source = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
     if args.command == "lex":

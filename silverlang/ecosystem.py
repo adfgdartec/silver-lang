@@ -222,7 +222,9 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
     """Run dataset → contract → tensors → training → health → durable artifacts."""
     try:
         from silver_data import Dataset
-        from silver_diagnostics import diagnose_layer_health, diagnose_training_health
+        from silver_diagnostics import (
+            build_debug_plan, diagnose_layer_health, diagnose_training_health,
+        )
         from silver_run import LocalRunStore, TrainingRun, TrainingRunOptions
         from silver_torch import (
             SilverPreprocessSpec,
@@ -232,6 +234,7 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
             build_tabular_model,
             inspect_model,
         )
+        from silver_adapters import adapt_model_topology
     except ImportError as error:
         raise RuntimeError(
             "the experiment runner requires silver-lang[ecosystem]"
@@ -321,6 +324,13 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
     example_features = example_batch[0] if isinstance(example_batch, (tuple, list)) else example_batch
     inspection = inspect_model(model, example_features)
     layer_health = diagnose_layer_health([layer.to_dict() for layer in inspection.layers])
+    topology = adapt_model_topology(model)
+    decision_plan = build_debug_plan(
+        training=health.to_dict(),
+        layers=[layer.to_dict() for layer in inspection.layers],
+        neural_inputs=input_profile.to_dict(),
+        topology=topology.to_dict(),
+    )
     stored_run = run_store.load(run.id)
     contract_path = output_root / "dataset-contract.json"
     contract_path.write_text(contract.to_json() + "\n", encoding="utf-8")
@@ -332,6 +342,7 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
         "layer_health": visual_directory / "layer-health.svg",
         "training_health": visual_directory / "training-health.svg",
         "run_timeline": visual_directory / "run-timeline.svg",
+        "decision_guide": visual_directory / "decision-guide.svg",
     }
     visual_paths["feature_flow"].write_text(input_profile.to_svg() + "\n", encoding="utf-8")
     visual_paths["network"].write_text(
@@ -342,6 +353,7 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
         health.to_svg(training.metric_history()) + "\n", encoding="utf-8"
     )
     visual_paths["run_timeline"].write_text(stored_run.to_svg() + "\n", encoding="utf-8")
+    visual_paths["decision_guide"].write_text(decision_plan.to_svg() + "\n", encoding="utf-8")
     report_path = output_root / "experiment-report.json"
     report_path.write_text(json.dumps({
         "schema": "silver.experiment/report-1",
@@ -351,7 +363,9 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
         "health": health.to_dict(),
         "layer_health": layer_health.to_dict(),
         "model": inspection.to_dict(),
+        "topology": topology.to_dict(),
         "neural_inputs": input_profile.to_dict(),
+        "decision_plan": decision_plan.to_dict(),
         "drift": drift.to_dict(),
         "visuals": {
             name: str(path.relative_to(output_root)) for name, path in visual_paths.items()

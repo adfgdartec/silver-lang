@@ -68,7 +68,7 @@ def test_source_distribution_is_source_only_and_documented(tmp_path):
     with tarfile.open(sdist_path, "r:gz") as archive:
         names = set(archive.getnames())
 
-    root = "silver_lang-1.1.0"
+    root = "silver_lang-1.2.0"
     assert f"{root}/README.md" in names
     assert f"{root}/LICENSE" in names
     assert f"{root}/CONTRIBUTING.md" in names

@@ -90,7 +90,7 @@ def test_full_ecosystem_experiment_produces_durable_healthy_artifacts(tmp_path):
     assert not outcome.drifted
     assert (root / ".silver" / "dataset-contract.json").exists()
     assert (root / ".silver" / "visual-report.html").exists()
-    for name in ("feature-flow", "network", "layer-health", "training-health", "run-timeline"):
+    for name in ("feature-flow", "network", "layer-health", "training-health", "run-timeline", "decision-guide"):
         assert (root / ".silver" / "visuals" / (name + ".svg")).exists()
     report = json.loads((root / ".silver" / "experiment-report.json").read_text())
     assert report["schema"] == "silver.experiment/report-1"
@@ -98,6 +98,8 @@ def test_full_ecosystem_experiment_produces_durable_healthy_artifacts(tmp_path):
     assert report["model"]["parameters"] > 0
     assert report["neural_inputs"]["tensor_width"] >= len(report["config"]["features"])
     assert report["visuals"]["network"] == "visuals/network.svg"
+    assert report["decision_plan"]["schema"] == "silver.diagnostics/decision-plan-1"
+    assert report["topology"]["nodes"]
     assert outcome.dashboard_path.endswith("visual-report.html")
     run_summary = stored_runs(root / ".silver")[0]
     assert run_summary["id"] == outcome.run_id

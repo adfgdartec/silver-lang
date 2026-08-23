@@ -50,6 +50,7 @@ def experiment_dashboard_html(
         ("layer_health", "3 · Activations and gradients are diagnosed"),
         ("training_health", "4 · Learning behavior is explained"),
         ("run_timeline", "5 · The complete run is replayable"),
+        ("decision_guide", "6 · Evidence becomes the next experiment"),
     )
     sections = "".join(
         '<section><h2>%s</h2><div class="visual">%s</div></section>' % (

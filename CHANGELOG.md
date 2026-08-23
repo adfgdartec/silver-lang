@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.0 - 2026-08-23
+
+- Added a sixth decision-guide visual and `silver decisions REPORT` for evidence-backed debugging guidance.
+
 All notable Silver changes should be recorded here.
 
 ## 1.1.0 - 2026-08-22

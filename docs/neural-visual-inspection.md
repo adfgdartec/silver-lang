@@ -9,6 +9,8 @@ output directory:
 - `visuals/layer-health.svg` — per-layer signal health and findings;
 - `visuals/training-health.svg` — real training/validation curves and diagnosis;
 - `visuals/run-timeline.svg` — durable lifecycle events and metric history.
+- `visuals/decision-guide.svg` — ranked interventions with evidence, expected
+  effect, and verification criteria.
 
 ```bash
 silver experiment silver-project.json
@@ -22,4 +24,6 @@ with `silver report` validates that visual paths remain inside the report
 directory.
 
 These views are evidence-backed: unobserved activation or gradient values render
-as unavailable, and feature transforms match the fitted Silver pipeline.
+as unavailable, and feature transforms match the fitted Silver pipeline. Use
+`silver decisions .silver/experiment-report.json` to print the same
+machine-readable plan without opening the HTML report.
