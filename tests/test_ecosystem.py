@@ -10,6 +10,7 @@ from silverlang import (
     run_experiment,
     stored_runs,
     validate_experiment_report,
+    compare_experiment_reports,
 )
 from silverlang.tools.cli import main
 
@@ -117,3 +118,15 @@ def test_validate_report_checks_visuals_and_cli(tmp_path, capsys):
     assert result["valid"] is True
     assert main(["validate", outcome.report_path]) == 0
     assert json.loads(capsys.readouterr().out)["valid"] is True
+
+
+def test_compare_reports_explains_candidate_verdict(tmp_path, capsys):
+    baseline = tmp_path / "baseline.json"
+    candidate = tmp_path / "candidate.json"
+    base = {"health": {"score": 50}, "training": {"best_loss": 1.0}, "decision_plan": {"score": 50, "decisions": [{"code": "repair_missingness"}]}}
+    new = {"health": {"score": 80}, "training": {"best_loss": 0.5}, "decision_plan": {"score": 80, "decisions": []}}
+    baseline.write_text(json.dumps(base))
+    candidate.write_text(json.dumps(new))
+    assert compare_experiment_reports(baseline, candidate)["verdict"] == "improved"
+    assert main(["compare", str(baseline), str(candidate)]) == 0
+    assert json.loads(capsys.readouterr().out)["resolved_decisions"] == ["repair_missingness"]

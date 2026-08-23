@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.4.0 - 2026-08-23
+
+- Added interactive Mission Control decision cards to the standalone dashboard.
+- Added `silver compare BASELINE CANDIDATE` for evidence-backed experiment decisions.
+
 ## 1.3.0 - 2026-08-23
 
 - Added `silver validate REPORT` to verify report schema, visual completeness, and safe artifact paths in CI or deployment checks.

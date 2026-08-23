@@ -78,6 +78,7 @@ __all__ = [
     "run_experiment",
     "stored_runs",
     "validate_experiment_report",
+    "compare_experiment_reports",
     "experiment_dashboard_html",
     "render_experiment_dashboard",
 ]

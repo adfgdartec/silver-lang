@@ -453,6 +453,17 @@ def validate_experiment_report(path: str | Path, *, strict: bool = False) -> dic
             "decision_count": len(plan.get("decisions", ())) if isinstance(plan, dict) else 0}
 
 
+def compare_experiment_reports(baseline: str | Path, candidate: str | Path) -> dict[str, object]:
+    """Compare two reports without importing a training framework."""
+    try:
+        from silver_diagnostics import compare_reports
+    except ImportError as error:
+        raise RuntimeError("report comparison requires silver-diagnostics") from error
+    left = json.loads(Path(baseline).read_text(encoding="utf-8"))
+    right = json.loads(Path(candidate).read_text(encoding="utf-8"))
+    return compare_reports(left, right).to_dict()
+
+
 def stored_runs(directory: str | Path) -> tuple[dict[str, object], ...]:
     try:
         from silver_run import LocalRunStore

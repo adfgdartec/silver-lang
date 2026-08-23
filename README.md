@@ -52,6 +52,7 @@ silver runs .silver/runs
 silver health metrics.json
 silver report .silver/experiment-report.json
 silver validate .silver/experiment-report.json --strict
+silver compare baseline/.silver/experiment-report.json .silver/experiment-report.json
 ```
 
 ## Why people keep Silver in the loop

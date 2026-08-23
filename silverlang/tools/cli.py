@@ -22,6 +22,7 @@ from silverlang.ecosystem import (
     run_experiment,
     stored_runs,
     validate_experiment_report,
+    compare_experiment_reports,
 )
 from silverlang.reporting import render_experiment_dashboard
 
@@ -76,6 +77,9 @@ def main(argv: list[str] | None = None) -> int:
     validate_command = sub.add_parser("validate", help="validate a report and its visual artifacts")
     validate_command.add_argument("experiment_report")
     validate_command.add_argument("--strict", action="store_true")
+    compare_command = sub.add_parser("compare", help="compare a candidate report with a baseline")
+    compare_command.add_argument("baseline")
+    compare_command.add_argument("candidate")
     args = parser.parse_args(argv)
     if args.command == "doctor":
         indent = None if args.compact else 2
@@ -112,6 +116,9 @@ def main(argv: list[str] | None = None) -> int:
         result = validate_experiment_report(args.experiment_report, strict=args.strict)
         print(json.dumps(result, indent=2, sort_keys=True))
         return 0 if result["valid"] else 1
+    if args.command == "compare":
+        print(json.dumps(compare_experiment_reports(args.baseline, args.candidate), indent=2, sort_keys=True))
+        return 0
     source = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
     if args.command == "lex":
         print(json.dumps([token.to_dict() for token in _tokens(source)], indent=2))
