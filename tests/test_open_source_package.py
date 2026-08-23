@@ -1,5 +1,8 @@
 import tarfile
-import tomllib
+try:
+    import tomllib
+except ImportError:  # pragma: no cover - Python 3.10 CI
+    import tomli as tomllib
 import subprocess
 import sys
 import zipfile

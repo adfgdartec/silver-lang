@@ -29,7 +29,14 @@ classifiers = [
 silver = "silverlang.tools.cli:main"
 
 [project.optional-dependencies]
-dev = ["pytest>=8", "build>=1.0", "twine>=4.0", "ruff>=0.8.0"]
+dev = [
+  "pytest>=8",
+  "build>=1.0",
+  "setuptools>=68",
+  "twine>=4.0",
+  "ruff>=0.8.0",
+  "tomli>=2; python_version < '3.11'",
+]
 ecosystem = [
   "silver-data>=1.0.0,<2",
   "silver-diagnostics>=1.0.0,<2",
