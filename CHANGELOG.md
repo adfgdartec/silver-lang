@@ -3,6 +3,7 @@
 ## 1.2.0 - 2026-08-23
 
 - Added a sixth decision-guide visual and `silver decisions REPORT` for evidence-backed debugging guidance.
+- Ecosystem validation is rerun on main after companion wheels become available on PyPI.
 
 All notable Silver changes should be recorded here.
 
