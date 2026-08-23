@@ -2,6 +2,15 @@
 
 All notable Silver changes should be recorded here.
 
+## 1.1.0 - 2026-08-22
+
+- Made every `silver experiment` generate five evidence-backed SVGs: feature
+  flow, network layers, layer health, training health, and run timeline.
+- Added a standalone visual experiment dashboard with actual topology,
+  activations, gradients, tensor transformations, metrics, findings, and run state.
+- Added `silver report` to rebuild or relocate the dashboard from a saved JSON report.
+- Coordinated the stable visual-inspection contracts across all six Silver ML packages.
+
 ## 1.0.0 - 2026-08-22
 
 - Added the flagship `silver init` → `silver experiment` workflow: a real,

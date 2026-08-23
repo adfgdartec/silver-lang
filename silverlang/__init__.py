@@ -39,6 +39,7 @@ from silverlang.ecosystem import (
     run_experiment,
     stored_runs,
 )
+from silverlang.reporting import experiment_dashboard_html, render_experiment_dashboard
 
 __all__ = [
     "Lexer",
@@ -75,6 +76,8 @@ __all__ = [
     "initialize_project",
     "run_experiment",
     "stored_runs",
+    "experiment_dashboard_html",
+    "render_experiment_dashboard",
 ]
 
-__version__ = "1.0.0"
+__version__ = "1.1.0"

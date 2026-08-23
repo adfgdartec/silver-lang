@@ -22,6 +22,7 @@ from silverlang.ecosystem import (
     run_experiment,
     stored_runs,
 )
+from silverlang.reporting import render_experiment_dashboard
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -66,6 +67,9 @@ def main(argv: list[str] | None = None) -> int:
     health_command.add_argument("history")
     runs_command = sub.add_parser("runs", help="list durable local Silver runs")
     runs_command.add_argument("directory")
+    report_command = sub.add_parser("report", help="render a standalone visual experiment report")
+    report_command.add_argument("experiment_report")
+    report_command.add_argument("-o", "--output")
     args = parser.parse_args(argv)
     if args.command == "doctor":
         indent = None if args.compact else 2
@@ -89,6 +93,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
     if args.command == "runs":
         print(json.dumps(stored_runs(args.directory), indent=2, sort_keys=True))
+        return 0
+    if args.command == "report":
+        path = render_experiment_dashboard(args.experiment_report, output=args.output)
+        print(json.dumps({"report": str(path)}, indent=2))
         return 0
     source = sys.stdin.read() if args.file == "-" else Path(args.file).read_text(encoding="utf-8")
     if args.command == "lex":

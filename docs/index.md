@@ -4,14 +4,14 @@ Silver is an inspectable language runtime and machine-learning toolkit for
 Python. The PyPI package is `silver-lang` and the command-line tool is `silver`.
 
 Start with the [README](../README.md) for the project's purpose and a working
-example, or follow the [Silver 1.0 quickstart](quickstart-1.0.md) to create a
+example, or follow the [Silver quickstart](quickstart-1.0.md) to create a
 complete local experiment. This index is organized by the question you are
 trying to answer.
 
 ## Choose A Path
 
 - **I want to use the package:** [Public API](api.md)
-- **I want a complete first run:** [Silver 1.0 quickstart](quickstart-1.0.md)
+- **I want a complete first run:** [Silver quickstart](quickstart-1.0.md)
 - **I want to write Silver programs:** [Language syntax](language/syntax.md)
 - **I want to understand compilation:** [Full compiler pipeline](architecture/full-pipeline.md)
 - **I want to understand the design:** [Diamond design](architecture/diamond-design.md)

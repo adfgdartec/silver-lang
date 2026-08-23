@@ -89,9 +89,16 @@ def test_full_ecosystem_experiment_produces_durable_healthy_artifacts(tmp_path):
     assert outcome.best_loss < 0.1
     assert not outcome.drifted
     assert (root / ".silver" / "dataset-contract.json").exists()
+    assert (root / ".silver" / "visual-report.html").exists()
+    for name in ("feature-flow", "network", "layer-health", "training-health", "run-timeline"):
+        assert (root / ".silver" / "visuals" / (name + ".svg")).exists()
     report = json.loads((root / ".silver" / "experiment-report.json").read_text())
     assert report["schema"] == "silver.experiment/report-1"
     assert report["run"]["id"] == outcome.run_id
+    assert report["model"]["parameters"] > 0
+    assert report["neural_inputs"]["tensor_width"] >= len(report["config"]["features"])
+    assert report["visuals"]["network"] == "visuals/network.svg"
+    assert outcome.dashboard_path.endswith("visual-report.html")
     run_summary = stored_runs(root / ".silver")[0]
     assert run_summary["id"] == outcome.run_id
     assert run_summary["event_count"] >= 3

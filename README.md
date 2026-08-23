@@ -14,10 +14,19 @@
 **One local-first, inspectable path from raw data to a trained model—and a
 language/runtime for understanding every layer underneath it.**
 
-Silver 1.0 gives you dataset contracts, stratified splits, leakage-safe
+Silver 1.1 gives you dataset contracts, stratified splits, leakage-safe
 preprocessing, real PyTorch training, durable experiment journals, best
-checkpoints, drift detection, health scoring, framework adapters, and compiler
-traces without requiring a hosted control plane.
+checkpoints, drift detection, health scoring, framework adapters, and a complete
+visual explanation of the network without requiring a hosted control plane.
+
+## Every layer, explained
+
+<p align="center"><img src="https://raw.githubusercontent.com/adfgdartec/silver-lang/main/docs/assets/neural-network-inspection.png" alt="Neural-network inputs, hidden layers, activations, gradients, prediction, and training health" width="100%"></p>
+
+Every experiment now generates a standalone HTML dashboard plus five SVGs from
+the actual run: feature flow, observed network layers and activations, layer
+health, training health, and the durable run timeline. No hosted service and no
+invented telemetry. Read the [visual report contract](docs/neural-visual-inspection.md).
 
 ## The 60-second path
 
@@ -29,23 +38,25 @@ silver experiment silver-project.json
 ```
 
 That command produces a model checkpoint, dataset contract, replayable JSONL
-run journal, drift report, training-health assessment, and consolidated JSON
-report under `.silver/`.
+run journal, drift report, training-health assessment, consolidated JSON, five
+evidence-backed SVGs, and `.silver/visual-report.html`.
 
 ```bash
 silver doctor
 silver runs .silver/runs
 silver health metrics.json
+silver report .silver/experiment-report.json
 ```
 
 ## Why people keep Silver in the loop
 
-| Need | Silver 1.0 |
+| Need | Silver 1.1 |
 |---|---|
 | Know whether serving data still matches training | Portable contracts and explainable drift signals |
 | Train without hiding the loop | Deterministic PyTorch trainer with callbacks and best-state restoration |
 | Track experiments without deploying a server | Atomic checkpoints and append-only local run journals |
 | Understand why training is unhealthy | Scored diagnostics with ranked remediation actions |
+| See what every layer is doing | Shapes, parameters, activations, sparsity, gradients, and layer-health visuals |
 | Connect existing tools safely | Discoverable adapters and shell-free JSONL subprocess bridges |
 | See what code actually becomes | Lexer → AST → IR → optimizer → bytecode → VM traces |
 

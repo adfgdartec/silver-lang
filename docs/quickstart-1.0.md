@@ -1,4 +1,4 @@
-# Silver 1.0 quickstart
+# Silver quickstart
 
 Silver is a local-first, inspectable machine-learning workflow. It does not
 require an account, hosted service, or tracking server.

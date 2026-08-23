@@ -12,11 +12,11 @@ from typing import Any, Mapping
 
 
 COMPANIONS = (
-    ("silver-data", "silver_data", "Dataset contracts, splits, and drift"),
-    ("silver-diagnostics", "silver_diagnostics", "Actionable model and training health"),
-    ("silver-run", "silver_run", "Durable runs, events, and checkpoints"),
-    ("silver-torch", "silver_torch", "Preprocessing, models, and training"),
-    ("silver-adapters", "silver_adapters", "Framework, process, and remote bridges"),
+    ("silver-data", "silver_data", "Dataset contracts, drift, and neural-input visuals"),
+    ("silver-diagnostics", "silver_diagnostics", "Visual model and training health"),
+    ("silver-run", "silver_run", "Durable runs, checkpoints, and visual timelines"),
+    ("silver-torch", "silver_torch", "Training plus activation and gradient inspection"),
+    ("silver-adapters", "silver_adapters", "Portable framework topology and bridges"),
 )
 
 
@@ -78,7 +78,7 @@ class ExperimentConfig:
         if self.task not in ("classification", "regression"):
             raise ValueError("task must be classification or regression")
         if self.architecture != "mlp":
-            raise ValueError("Silver 1.0 experiment runner currently supports architecture 'mlp'")
+            raise ValueError("the Silver experiment runner currently supports architecture 'mlp'")
         if self.batch_size < 1 or self.epochs < 1 or self.learning_rate <= 0 or self.seed < 0:
             raise ValueError("batch size, epochs, and learning rate must be positive")
         if len(set(self.features)) != len(self.features):
@@ -140,6 +140,7 @@ class ExperimentOutcome:
     contract_path: str
     checkpoint_path: str
     report_path: str
+    dashboard_path: str
     best_epoch: int
     best_loss: float
     health_status: str
@@ -221,7 +222,7 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
     """Run dataset → contract → tensors → training → health → durable artifacts."""
     try:
         from silver_data import Dataset
-        from silver_diagnostics import diagnose_training_health
+        from silver_diagnostics import diagnose_layer_health, diagnose_training_health
         from silver_run import LocalRunStore, TrainingRun, TrainingRunOptions
         from silver_torch import (
             SilverPreprocessSpec,
@@ -229,6 +230,7 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
             SilverTrainer,
             TrainingConfig,
             build_tabular_model,
+            inspect_model,
         )
     except ImportError as error:
         raise RuntimeError(
@@ -312,8 +314,34 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
     health = diagnose_training_health(training.metric_history(), patience=min(5, max(2, len(training.history))))
     contract = dataset.contract()
     drift = split.train.compare(split.validation, threshold=0.3)
+    input_profile = split.train.neural_input_profile(
+        features=list(features), categorical=list(categorical), label=config.label,
+    )
+    example_batch = next(iter(validation_loader))
+    example_features = example_batch[0] if isinstance(example_batch, (tuple, list)) else example_batch
+    inspection = inspect_model(model, example_features)
+    layer_health = diagnose_layer_health([layer.to_dict() for layer in inspection.layers])
+    stored_run = run_store.load(run.id)
     contract_path = output_root / "dataset-contract.json"
     contract_path.write_text(contract.to_json() + "\n", encoding="utf-8")
+    visual_directory = output_root / "visuals"
+    visual_directory.mkdir(parents=True, exist_ok=True)
+    visual_paths = {
+        "feature_flow": visual_directory / "feature-flow.svg",
+        "network": visual_directory / "network.svg",
+        "layer_health": visual_directory / "layer-health.svg",
+        "training_health": visual_directory / "training-health.svg",
+        "run_timeline": visual_directory / "run-timeline.svg",
+    }
+    visual_paths["feature_flow"].write_text(input_profile.to_svg() + "\n", encoding="utf-8")
+    visual_paths["network"].write_text(
+        inspection.to_svg(title=config.name + " network") + "\n", encoding="utf-8"
+    )
+    visual_paths["layer_health"].write_text(layer_health.to_svg() + "\n", encoding="utf-8")
+    visual_paths["training_health"].write_text(
+        health.to_svg(training.metric_history()) + "\n", encoding="utf-8"
+    )
+    visual_paths["run_timeline"].write_text(stored_run.to_svg() + "\n", encoding="utf-8")
     report_path = output_root / "experiment-report.json"
     report_path.write_text(json.dumps({
         "schema": "silver.experiment/report-1",
@@ -321,8 +349,17 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
         "run": run.summary(),
         "training": training.to_dict(),
         "health": health.to_dict(),
+        "layer_health": layer_health.to_dict(),
+        "model": inspection.to_dict(),
+        "neural_inputs": input_profile.to_dict(),
         "drift": drift.to_dict(),
+        "visuals": {
+            name: str(path.relative_to(output_root)) for name, path in visual_paths.items()
+        },
     }, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    from .reporting import render_experiment_dashboard
+
+    dashboard_path = render_experiment_dashboard(report_path)
     return ExperimentOutcome(
         run_id=run.id,
         state=run.state.value,
@@ -330,6 +367,7 @@ def run_experiment(config_path: str | Path, *, output: str | Path | None = None)
         contract_path=str(contract_path),
         checkpoint_path=str(checkpoint_path),
         report_path=str(report_path),
+        dashboard_path=str(dashboard_path),
         best_epoch=training.best_epoch,
         best_loss=training.best_loss,
         health_status=health.status,
