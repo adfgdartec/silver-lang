@@ -42,7 +42,7 @@ def test_report_renderer_rejects_visual_path_escape(tmp_path):
 
 def test_report_renderer_rejects_active_svg_and_cli_renders_safe_report(tmp_path, capsys):
     visual = tmp_path / "network.svg"
-    visual.write_text('<svg xmlns="http://www.w3.org/2000/svg"><script>alert(1)</script></svg>')
+    visual.write_text('<svg xmlns="http://www.w3.org/2000/svg"><SCRIPT>alert(1)</SCRIPT></svg>')
     report = tmp_path / "experiment-report.json"
     report.write_text(json.dumps({
         "schema": "silver.experiment/report-1",

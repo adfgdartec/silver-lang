@@ -96,9 +96,9 @@ def _safe_svg(value: str) -> str:
         raise ValueError("experiment visual is not valid SVG") from error
     if root.tag.rsplit("}", 1)[-1] != "svg":
         raise ValueError("experiment visual must have an SVG root")
-    dangerous = {"script", "foreignObject", "iframe", "object", "embed"}
+    dangerous = {"script", "foreignobject", "iframe", "object", "embed"}
     for element in root.iter():
-        if element.tag.rsplit("}", 1)[-1] in dangerous:
+        if element.tag.rsplit("}", 1)[-1].lower() in dangerous:
             raise ValueError("experiment visual contains active content")
         for attribute, attribute_value in element.attrib.items():
             local = attribute.rsplit("}", 1)[-1].lower()
@@ -106,6 +106,8 @@ def _safe_svg(value: str) -> str:
                 local == "href" and re.match(r"\s*(?:https?:|data:|javascript:)", attribute_value, re.I)
             ):
                 raise ValueError("experiment visual contains active content")
+    if re.search(r"(?:javascript\s*:|@import|url\s*\()", value, re.I):
+        raise ValueError("experiment visual contains active content")
     return value
 
 
