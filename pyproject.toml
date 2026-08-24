@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "silver-lang"
-version = "1.4.0"
+version = "1.5.0"
 description = "Inspectable AI language and local ML workflow with live neural-network visual reports."
 readme = "README.md"
 requires-python = ">=3.10"
@@ -13,7 +13,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "Silver Contributors" }]
 keywords = ["language", "compiler", "agents", "machine-learning", "neural-networks", "visualization"]
 classifiers = [
-  "Development Status :: 5 - Production/Stable",
+  "Development Status :: 4 - Beta",
   "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
@@ -38,11 +38,11 @@ dev = [
   "tomli>=2; python_version < '3.11'",
 ]
 ecosystem = [
-  "silver-data>=1.4.0,<2",
-  "silver-diagnostics>=1.4.0,<2",
-  "silver-run>=1.4.0,<2",
-  "silver-torch[pytorch]>=1.4.0,<2",
-  "silver-adapters>=1.4.0,<2",
+  "silver-data>=1.5.0,<2",
+  "silver-diagnostics>=1.5.0,<2",
+  "silver-run>=1.5.0,<2",
+  "silver-torch[pytorch]>=1.5.0,<2",
+  "silver-adapters>=1.5.0,<2",
 ]
 
 [tool.setuptools.packages.find]

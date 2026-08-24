@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.5.0 - 2026-08-24
+
+- Removed internal repository-export/publishing instructions from the public README.
+- Added maintainer-only release notes and PyPI-safe documentation links.
+
 ## 1.4.0 - 2026-08-23
 
 - Added interactive Mission Control decision cards to the standalone dashboard.

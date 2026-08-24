@@ -83,4 +83,4 @@ __all__ = [
     "render_experiment_dashboard",
 ]
 
-__version__ = "1.1.0"
+__version__ = "1.5.0"

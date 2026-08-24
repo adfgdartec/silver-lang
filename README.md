@@ -31,7 +31,7 @@ when you want the guidance as JSON instead of HTML.
 Every experiment now generates a standalone HTML dashboard plus six SVGs from
 the actual run: feature flow, observed network layers and activations, layer
 health, training health, and the durable run timeline. No hosted service and no
-invented telemetry. Read the [visual report contract](docs/neural-visual-inspection.md).
+invented telemetry. Read the [visual report contract](https://github.com/adfgdartec/silver-lang/blob/main/docs/neural-visual-inspection.md).
 
 ## The 60-second path
 
@@ -69,7 +69,7 @@ silver compare baseline/.silver/experiment-report.json .silver/experiment-report
 
 The Silver ecosystem also includes lightweight Python packages for datasets,
 training lifecycles, diagnostics, and bridges to PyTorch, TensorFlow, Keras,
-notebooks, and remote jobs. Start with [Choose your Silver path](docs/choose-your-path.md)
+notebooks, and remote jobs. Start with [Choose your Silver path](https://github.com/adfgdartec/silver-lang/blob/main/docs/choose-your-path.md)
 to install only what your project needs.
 
 It is for people who want to see what a program, model, compiler, or agent is
@@ -170,25 +170,6 @@ silver run program.sv
 The CLI prints a deterministic execution manifest as JSON, which makes a small
 Silver program easy to inspect in a terminal or CI job.
 
-## Test Before Publishing
-
-Friends can test the exact package artifacts without publication:
-
-```bash
-python -m pip install -e '.[dev]'
-python -m pytest
-python -m build
-```
-
-The companion packages are built from their own directories:
-
-```bash
-python build_packages.py
-```
-
-The generated wheels and source archives can then be installed by a separate
-Python project.
-
 ## Develop Silver
 
 ```bash
@@ -198,25 +179,12 @@ python -m build
 ```
 
 The test suite exercises the Python compiler, VM, runtime, and ML paths. See
-[CONTRIBUTING.md](CONTRIBUTING.md) for the contributor workflow and
-[docs/index.md](docs/index.md) for topic-focused guides.
-
-## Publish the Package Family
-
-The root checkout is an umbrella repository. Export the six standalone package
-repositories with:
-
-```bash
-python scripts/export_repositories.py --owner YOUR_GITHUB_OWNER
-```
-
-The script creates local repositories with package-specific CI and PyPI release
-workflows. It never creates remotes or pushes credentials. Follow
-[docs/publishing.md](docs/publishing.md) for the exact GitHub and PyPI steps.
+[CONTRIBUTING.md](https://github.com/adfgdartec/silver-lang/blob/main/CONTRIBUTING.md) for the contributor workflow and
+[docs/index.md](https://github.com/adfgdartec/silver-lang/blob/main/docs/index.md) for topic-focused guides.
 
 ## Public API
 
-See [the supervised-learning cookbook](docs/supervised-learning.md) for a
+See [the supervised-learning cookbook](https://github.com/adfgdartec/silver-lang/blob/main/docs/supervised-learning.md) for a
 complete dataset-to-model-to-GPU-to-diagnostics example covering the package
 family.
 
@@ -226,9 +194,9 @@ the inspectable tensor and neural-network teaching modules. Lower-level
 modules include `silverlang.frontend`, `silverlang.ir`, `silverlang.bytecode`,
 `silverlang.vm`, and `silverlang.ml`.
 
-Read [docs/api.md](docs/api.md) for examples, [docs/language/syntax.md](docs/language/syntax.md)
-for the language surface, and [docs/ml/tiny-gpt.md](docs/ml/tiny-gpt.md) for a
-small model walkthrough. See [docs/ecosystem.md](docs/ecosystem.md) for the
+Read [docs/api.md](https://github.com/adfgdartec/silver-lang/blob/main/docs/api.md) for examples, [docs/language/syntax.md](https://github.com/adfgdartec/silver-lang/blob/main/docs/language/syntax.md)
+for the language surface, and [docs/ml/tiny-gpt.md](https://github.com/adfgdartec/silver-lang/blob/main/docs/ml/tiny-gpt.md) for a
+small model walkthrough. See [docs/ecosystem.md](https://github.com/adfgdartec/silver-lang/blob/main/docs/ecosystem.md) for the
 separate-package roadmap.
 
 ## Project Boundaries
@@ -246,4 +214,4 @@ tested, and explainable are especially valuable.
 
 ## License
 
-Silver is distributed under the [Apache License 2.0](LICENSE).
+Silver is distributed under the [Apache License 2.0](https://github.com/adfgdartec/silver-lang/blob/main/LICENSE).
