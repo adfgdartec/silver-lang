@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.5.1 - 2026-08-24
+
+- Corrected sdist pruning to exclude build artifacts and repository metadata.
+
 ## 1.5.0 - 2026-08-24
 
 - Removed internal repository-export/publishing instructions from the public README.

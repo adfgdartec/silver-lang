@@ -11,9 +11,9 @@ recursive-include docs *.png
 recursive-include tests *.py
 global-exclude __pycache__
 global-exclude *.py[cod]
-global-exclude dist/*
-global-exclude *.egg-info/*
-global-exclude .git/*
-global-exclude .pytest_cache/*
-global-exclude .mypy_cache/*
-global-exclude .ruff_cache/*
+prune dist
+prune silver_lang.egg-info
+prune .git
+prune .pytest_cache
+prune .mypy_cache
+prune .ruff_cache
